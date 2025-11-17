@@ -1,0 +1,19 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ceph-rbd
+provisioner: rbd.csi.ceph.com
+parameters:
+  clusterID: 3b6b680d-5199-11f0-8612-005056b04bf3 # Thay bằng FSID của cụm Ceph của bạn
+  pool: rbd # Tên pool RBD bạn muốn sử dụng
+  imageFeatures: "layering" # Các tính năng của RBD image (snapshot, cloning)
+  csi.storage.k8s.io/provisioner-secret-name: csi-rbd-secret
+  csi.storage.k8s.io/provisioner-secret-namespace: rook-ceph-system
+  csi.storage.k8s.io/node-stage-secret-name: csi-rbd-secret
+  csi.storage.k8s.io/node-stage-secret-namespace: rook-ceph-system
+  # monitored by the clusterID
+  # ceph.com/rbd/allowStandby: "true" # Kích hoạt tính năng Standby nếu cần
+reclaimPolicy: Retain # Hoặc Retain nếu bạn muốn giữ lại dữ liệu khi PVC bị xóa
+allowVolumeExpansion: true # Cho phép mở rộng dung lượng PV
+mountOptions:
+  - discard # Cho phép trim/unmap các khối không sử dụng

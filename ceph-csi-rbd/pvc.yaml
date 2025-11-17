@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: my-ceph-pvc
+  namespace: default # Hoặc namespace của ứng dụng của bạn
+spec:
+  accessModes:
+    - ReadWriteOnce # Chỉ có thể gắn bởi một node và một pod tại một thời điểm
+    # - ReadWriteMany # Nếu sử dụng CephFS
+  resources:
+    requests:
+      storage: 10Gi # Yêu cầu 5GB dung lượng
+  storageClassName: ceph-rbd # Sử dụng StorageClass vừa tạo
